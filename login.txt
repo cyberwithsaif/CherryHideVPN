@@ -1,0 +1,1 @@
+'{"email":"admin@cherryhide.store","password":"CherryAdmin@2026"}'

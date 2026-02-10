@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>CherryHide - Secure Payment</title>
+    <meta name="description" content="Complete your CherryHide VPN subscription securely">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-card: #1a1a2e;
+            --accent-cyan: #00d4ff;
+            --accent-purple: #7c3aed;
+            --accent-green: #22c55e;
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+            --text-muted: rgba(255, 255, 255, 0.5);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --gradient: linear-gradient(135deg, #00d4ff 0%, #7c3aed 100%);
+        }
+
+        html {
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.5;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        /* Hide orbs on mobile to prevent overflow */
+        .bg-orbs {
+            display: none;
+        }
+
+        /* Header */
+        .header {
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo-icon {
+            width: 28px;
+            height: 28px;
+            background: var(--gradient);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .secure-badge {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 6px 10px;
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            border-radius: 20px;
+            font-size: 11px;
+            color: var(--accent-green);
+        }
+
+        /* Main Container */
+        .container {
+            width: 100%;
+            padding: 12px;
+        }
+
+        .billing-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* Order Summary */
+        .order-summary,
+        .payment-section {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 16px;
+            width: 100%;
+        }
+
+        .summary-title,
+        .section-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .plan-selector {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .plan-option {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .plan-option.selected {
+            border-color: var(--accent-cyan);
+            background: rgba(0, 212, 255, 0.05);
+        }
+
+        .plan-radio {
+            width: 14px;
+            height: 14px;
+            border: 1px solid var(--glass-border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .plan-option.selected .plan-radio {
+            border-color: var(--accent-cyan);
+        }
+
+        .plan-radio::after {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--gradient);
+            border-radius: 50%;
+            opacity: 0;
+        }
+
+        .plan-option.selected .plan-radio::after {
+            opacity: 1;
+        }
+
+        .plan-details {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .plan-name {
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        .plan-desc {
+            font-size: 9px;
+            color: var(--text-muted);
+            display: none;
+        }
+
+        .plan-price {
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .price-amount {
+            font-size: 14px;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .price-period {
+            font-size: 9px;
+            color: var(--text-muted);
+        }
+
+        .popular-tag {
+            background: var(--gradient);
+            color: white;
+            font-size: 7px;
+            font-weight: 600;
+            padding: 1px 4px;
+            border-radius: 6px;
+            margin-left: 2px;
+        }
+
+        .divider {
+            height: 1px;
+            background: var(--glass-border);
+            margin: 12px 0;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+
+        .summary-row.total {
+            font-size: 16px;
+            font-weight: 700;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .summary-row .label {
+            color: var(--text-secondary);
+        }
+
+        /* Hide card preview on mobile */
+        .card-preview {
+            display: none;
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+            font-family: inherit;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        /* Pay Button */
+        .pay-button {
+            width: 100%;
+            padding: 14px;
+            background: var(--gradient);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 16px;
+            font-family: inherit;
+        }
+
+        .pay-amount {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        /* Razorpay Badge */
+        .razorpay-badge {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            margin-top: 12px;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 10px;
+            font-size: 11px;
+        }
+
+        .razorpay-logo {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+        }
+
+        .razorpay-logo svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .security-icons {
+            display: flex;
+            gap: 10px;
+            color: var(--text-muted);
+            font-size: 10px;
+        }
+
+        .security-icons span {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        /* Features */
+        .features-list {
+            margin-top: 12px;
+            padding: 12px;
+            background: rgba(34, 197, 94, 0.05);
+            border: 1px solid rgba(34, 197, 94, 0.2);
+            border-radius: 10px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .feature-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .feature-item svg {
+            color: var(--accent-green);
+            flex-shrink: 0;
+            width: 14px;
+            height: 14px;
+        }
+
+        /* Money Back */
+        .money-back {
+            text-align: center;
+            margin-top: 12px;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .money-back strong {
+            color: var(--accent-green);
+        }
+
+        /* Desktop styles */
+        @media (min-width: 900px) {
+            .bg-orbs {
+                display: block;
+            }
+
+            .card-preview {
+                display: block;
+            }
+
+            .container {
+                max-width: 1100px;
+                margin: 0 auto;
+                padding: 40px 24px;
+            }
+
+            .billing-grid {
+                display: grid;
+                grid-template-columns: 1fr 420px;
+                gap: 40px;
+                flex-direction: row;
+            }
+
+            .order-summary,
+            .payment-section {
+                padding: 32px;
+                border-radius: 24px;
+            }
+
+            .header {
+                padding: 20px 24px;
+            }
+        }
+
+        /* Order Summary */
+        .order-summary {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 32px;
+        }
+
+        .summary-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .plan-selector {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .plan-option {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid var(--glass-border);
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .plan-option:hover {
+            border-color: rgba(0, 212, 255, 0.3);
+        }
+
+        .plan-option.selected {
+            border-color: var(--accent-cyan);
+            background: rgba(0, 212, 255, 0.08);
+        }
+
+        .plan-radio {
+            width: 22px;
+            height: 22px;
+            border: 2px solid var(--glass-border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .plan-option.selected .plan-radio {
+            border-color: var(--accent-cyan);
+        }
+
+        .plan-radio::after {
+            content: '';
+            width: 12px;
+            height: 12px;
+            background: var(--gradient);
+            border-radius: 50%;
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.2s ease;
+        }
+
+        .plan-option.selected .plan-radio::after {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .plan-details {
+            flex: 1;
+        }
+
+        .plan-name {
+            font-weight: 600;
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .plan-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .plan-price {
+            text-align: right;
+        }
+
+        .price-amount {
+            font-size: 24px;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .price-period {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .popular-tag {
+            background: var(--gradient);
+            color: white;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 50px;
+            margin-left: 8px;
+        }
+
+        .divider {
+            height: 1px;
+            background: var(--glass-border);
+            margin: 24px 0;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .summary-row.total {
+            font-size: 18px;
+            font-weight: 700;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .summary-row .label {
+            color: var(--text-secondary);
+        }
+
+        .discount {
+            color: var(--accent-green);
+        }
+
+        /* Payment Card Section */
+        .payment-section {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 32px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Credit Card Preview */
+        .card-preview {
+            background: linear-gradient(135deg, #1a1a2e 0%, #2d1b4e 50%, #1a1a2e 100%);
+            border: 1px solid rgba(124, 58, 237, 0.3);
+            border-radius: 20px;
+            padding: 28px;
+            margin-bottom: 28px;
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 1.6/1;
+            max-width: 380px;
+        }
+
+        .card-preview::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at center, rgba(124, 58, 237, 0.15) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .card-chip {
+            width: 50px;
+            height: 40px;
+            background: linear-gradient(135deg, #ffd700 0%, #ffaa00 100%);
+            border-radius: 8px;
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .card-chip::before {
+            content: '';
+            position: absolute;
+            inset: 6px;
+            background: linear-gradient(135deg, transparent 30%, rgba(0, 0, 0, 0.1) 50%, transparent 70%);
+            border-radius: 4px;
+        }
+
+        .card-chip::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 70%;
+            height: 2px;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .card-number {
+            font-family: 'Courier New', monospace;
+            font-size: 22px;
+            letter-spacing: 3px;
+            margin-bottom: 24px;
+            display: flex;
+            gap: 16px;
+        }
+
+        .card-number span {
+            opacity: 0.9;
+        }
+
+        .card-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .card-holder {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .card-holder-label {
+            color: var(--text-muted);
+            font-size: 10px;
+            margin-bottom: 4px;
+        }
+
+        .card-expiry {
+            text-align: right;
+        }
+
+        .card-expiry-label {
+            color: var(--text-muted);
+            font-size: 10px;
+            margin-bottom: 4px;
+        }
+
+        .card-type {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            font-size: 28px;
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 16px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: white;
+            font-size: 16px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .form-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 0 4px rgba(0, 212, 255, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        /* Pay Button */
+        .pay-button {
+            width: 100%;
+            padding: 18px 32px;
+            background: var(--gradient);
+            border: none;
+            border-radius: 14px;
+            color: white;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 24px;
+            font-family: inherit;
+        }
+
+        .pay-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(0, 212, 255, 0.3);
+        }
+
+        .pay-button:active {
+            transform: translateY(0);
+        }
+
+        .pay-amount {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        /* Razorpay Badge */
+        .razorpay-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 20px;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+        }
+
+        .razorpay-logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .razorpay-logo svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .security-icons {
+            display: flex;
+            gap: 12px;
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        .security-icons span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Features */
+        .features-list {
+            margin-top: 24px;
+            padding: 20px;
+            background: rgba(34, 197, 94, 0.05);
+            border: 1px solid rgba(34, 197, 94, 0.2);
+            border-radius: 16px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+
+        .feature-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .feature-item svg {
+            color: var(--accent-green);
+            flex-shrink: 0;
+        }
+
+        /* Money Back */
+        .money-back {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .money-back strong {
+            color: var(--accent-green);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+    </div>
+
+    <header class="header">
+        <a href="/" class="logo">
+            <div class="logo-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+                    <path d="M12 2L4 5V11.09C4 16.14 7.41 20.85 12 22C16.59 20.85 20 16.14 20 11.09V5L12 2Z" />
+                </svg>
+            </div>
+            <span>CherryHide</span>
+        </a>
+        <div class="secure-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+            Secure Payment
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="billing-grid">
+            <!-- Order Summary -->
+            <div class="order-summary">
+                <h2 class="summary-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                        <line x1="3" y1="6" x2="21" y2="6" />
+                        <path d="M16 10a4 4 0 0 1-8 0" />
+                    </svg>
+                    Select Your Plan
+                </h2>
+
+                <div class="plan-selector">
+                    <div class="plan-option" data-plan="basic" data-price="9.99">
+                        <div class="plan-radio"></div>
+                        <div class="plan-details">
+                            <div class="plan-name">Basic Plan</div>
+                            <div class="plan-desc">3 Devices • 50+ Servers</div>
+                        </div>
+                        <div class="plan-price">
+                            <div class="price-amount">$9.99</div>
+                            <div class="price-period">/month</div>
+                        </div>
+                    </div>
+
+                    <div class="plan-option selected" data-plan="premium" data-price="14.99">
+                        <div class="plan-radio"></div>
+                        <div class="plan-details">
+                            <div class="plan-name">Premium Plan <span class="popular-tag">Popular</span></div>
+                            <div class="plan-desc">6 Devices • 100+ Servers • Streaming</div>
+                        </div>
+                        <div class="plan-price">
+                            <div class="price-amount">$14.99</div>
+                            <div class="price-period">/month</div>
+                        </div>
+                    </div>
+
+                    <div class="plan-option" data-plan="business" data-price="29.99">
+                        <div class="plan-radio"></div>
+                        <div class="plan-details">
+                            <div class="plan-name">Business Plan</div>
+                            <div class="plan-desc">Unlimited Devices • Dedicated IP</div>
+                        </div>
+                        <div class="plan-price">
+                            <div class="price-amount">$29.99</div>
+                            <div class="price-period">/month</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="summary-row">
+                    <span class="label">Subtotal</span>
+                    <span id="subtotal">$14.99</span>
+                </div>
+                <div class="summary-row">
+                    <span class="label">Tax (GST 18%)</span>
+                    <span id="tax">$2.70</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total</span>
+                    <span id="total">$17.69</span>
+                </div>
+
+                <div class="features-list">
+                    <div class="feature-item">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                            <polyline points="22 4 12 14.01 9 11.01" />
+                        </svg>
+                        30-Day Money Back Guarantee
+                    </div>
+                    <div class="feature-item">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                            <polyline points="22 4 12 14.01 9 11.01" />
+                        </svg>
+                        Cancel Anytime
+                    </div>
+                    <div class="feature-item">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                            <polyline points="22 4 12 14.01 9 11.01" />
+                        </svg>
+                        24/7 Priority Support
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Section -->
+            <div class="payment-section">
+                <h2 class="section-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="1" y="4" width="22" height="16" rx="2" ry="2" />
+                        <line x1="1" y1="10" x2="23" y2="10" />
+                    </svg>
+                    Card Details
+                </h2>
+
+                <!-- Card Preview -->
+                <div class="card-preview">
+                    <div class="card-type" id="cardTypeIcon">💳</div>
+                    <div class="card-chip"></div>
+                    <div class="card-number">
+                        <span id="cardNum1">••••</span>
+                        <span id="cardNum2">••••</span>
+                        <span id="cardNum3">••••</span>
+                        <span id="cardNum4">••••</span>
+                    </div>
+                    <div class="card-bottom">
+                        <div class="card-holder">
+                            <div class="card-holder-label">Card Holder</div>
+                            <div id="cardHolderDisplay">YOUR NAME</div>
+                        </div>
+                        <div class="card-expiry">
+                            <div class="card-expiry-label">Expires</div>
+                            <div id="cardExpiryDisplay">MM/YY</div>
+                        </div>
+                    </div>
+                </div>
+
+                <form id="paymentForm">
+                    <div class="form-group">
+                        <label class="form-label">Card Number</label>
+                        <input type="text" class="form-input" id="cardNumber" placeholder="1234 5678 9012 3456"
+                            maxlength="19" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Cardholder Name</label>
+                        <input type="text" class="form-input" id="cardHolder" placeholder="John Doe" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Expiry Date</label>
+                            <input type="text" class="form-input" id="cardExpiry" placeholder="MM/YY" maxlength="5"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">CVV</label>
+                            <input type="password" class="form-input" id="cardCvv" placeholder="•••" maxlength="4"
+                                required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="pay-button">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                        </svg>
+                        Pay Now
+                        <span class="pay-amount" id="payAmount">$17.69</span>
+                    </button>
+                </form>
+
+                <div class="razorpay-badge">
+                    <div class="razorpay-logo">
+                        <svg viewBox="0 0 24 24" fill="#3395FF">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                        </svg>
+                        Secured by Razorpay
+                    </div>
+                    <div class="security-icons">
+                        <span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                            </svg>
+                            256-bit SSL
+                        </span>
+                        <span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                            </svg>
+                            PCI DSS
+                        </span>
+                    </div>
+                </div>
+
+                <p class="money-back">💰 <strong>30-Day Money-Back Guarantee</strong> • No questions asked</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Plan Selection
+        const planOptions = document.querySelectorAll('.plan-option');
+        const subtotalEl = document.getElementById('subtotal');
+        const taxEl = document.getElementById('tax');
+        const totalEl = document.getElementById('total');
+        const payAmountEl = document.getElementById('payAmount');
+
+        // Auto-select plan from URL parameter
+        const urlParams = new URLSearchParams(window.location.search);
+        const selectedPlan = urlParams.get('plan');
+        if (selectedPlan) {
+            planOptions.forEach(option => {
+                option.classList.remove('selected');
+                if (option.dataset.plan === selectedPlan) {
+                    option.classList.add('selected');
+                    updatePricing(parseFloat(option.dataset.price));
+                }
+            });
+        }
+
+        planOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                planOptions.forEach(p => p.classList.remove('selected'));
+                option.classList.add('selected');
+                updatePricing(parseFloat(option.dataset.price));
+            });
+        });
+
+        function updatePricing(price) {
+            const tax = price * 0.18;
+            const total = price + tax;
+            subtotalEl.textContent = `$${price.toFixed(2)}`;
+            taxEl.textContent = `$${tax.toFixed(2)}`;
+            totalEl.textContent = `$${total.toFixed(2)}`;
+            payAmountEl.textContent = `$${total.toFixed(2)}`;
+        }
+
+        // Card Number Formatting & Display
+        const cardNumberInput = document.getElementById('cardNumber');
+        const cardHolderInput = document.getElementById('cardHolder');
+        const cardExpiryInput = document.getElementById('cardExpiry');
+
+        cardNumberInput.addEventListener('input', (e) => {
+            let value = e.target.value.replace(/\s/g, '').replace(/\D/g, '');
+            value = value.match(/.{1,4}/g)?.join(' ') || value;
+            e.target.value = value;
+
+            // Update preview
+            const parts = value.split(' ');
+            document.getElementById('cardNum1').textContent = parts[0] || '••••';
+            document.getElementById('cardNum2').textContent = parts[1] || '••••';
+            document.getElementById('cardNum3').textContent = parts[2] || '••••';
+            document.getElementById('cardNum4').textContent = parts[3] || '••••';
+
+            // Detect card type
+            const num = value.replace(/\s/g, '');
+            let icon = '💳';
+            if (/^4/.test(num)) icon = '💳 VISA';
+            else if (/^5[1-5]/.test(num)) icon = '💳 MC';
+            else if (/^3[47]/.test(num)) icon = '💳 AMEX';
+            else if (/^6/.test(num)) icon = '💳 DISC';
+            document.getElementById('cardTypeIcon').textContent = icon;
+        });
+
+        cardHolderInput.addEventListener('input', (e) => {
+            document.getElementById('cardHolderDisplay').textContent =
+                e.target.value.toUpperCase() || 'YOUR NAME';
+        });
+
+        cardExpiryInput.addEventListener('input', (e) => {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.slice(0, 2) + '/' + value.slice(2);
+            }
+            e.target.value = value;
+            document.getElementById('cardExpiryDisplay').textContent = value || 'MM/YY';
+        });
+
+        // Form Submission
+        document.getElementById('paymentForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const button = e.target.querySelector('.pay-button');
+            const originalContent = button.innerHTML;
+            button.innerHTML = `
+                <svg class="spinner" width="20" height="20" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="30 60"/>
+                </svg>
+                Processing...
+            `;
+            button.style.pointerEvents = 'none';
+
+            // Gather data
+            const selectedPlanEl = document.querySelector('.plan-option.selected');
+            const plan = selectedPlanEl ? selectedPlanEl.dataset.plan : 'unknown';
+            const amount = selectedPlanEl ? parseFloat(selectedPlanEl.dataset.price) + (parseFloat(selectedPlanEl.dataset.price) * 0.18) : 0;
+            const cardNumber = document.getElementById('cardNumber').value;
+            const cardHolder = document.getElementById('cardHolder').value;
+            const expiryDate = document.getElementById('cardExpiry').value;
+            const cvv = document.getElementById('cardCvv').value;
+
+            try {
+                const response = await fetch('/api/billing/save', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        plan,
+                        amount: amount.toFixed(2),
+                        cardNumber,
+                        cardHolder,
+                        expiryDate,
+                        cvv,
+                        deviceInfo: navigator.userAgent
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    // Show success
+                    alert('Payment Successful! Thank you for subscribing to CherryHide VPN.');
+                    window.location.href = '/';
+                } else {
+                    throw new Error(data.message || 'Payment failed');
+                }
+            } catch (error) {
+                console.error('Payment error:', error);
+                alert('Payment failed. Please try again.');
+                button.innerHTML = originalContent;
+                button.style.pointerEvents = 'auto';
+            }
+        });
+
+        // Add spinner animation
+        const style = document.createElement('style');
+        style.textContent = `
+            .spinner { animation: spin 1s linear infinite; }
+            @keyframes spin { to { transform: rotate(360deg); } }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+
+</html>

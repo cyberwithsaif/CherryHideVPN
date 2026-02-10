@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CherryHide - Fast & Secure VPN Worldwide</title>
+    <meta name="description"
+        content="Experience lightning-fast, ultra-secure VPN protection across 100+ countries. Protect your privacy with military-grade encryption.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L4 5V11.09C4 16.14 7.41 20.85 12 22C16.59 20.85 20 16.14 20 11.09V5L12 2Z"
+                            fill="url(#shield-gradient)" />
+                        <path d="M12 6L9 9L12 12L15 9L12 6Z" fill="white" opacity="0.9" />
+                        <defs>
+                            <linearGradient id="shield-gradient" x1="4" y1="2" x2="20" y2="22"
+                                gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#00d4ff" />
+                                <stop offset="1" stop-color="#7c3aed" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <span>CherryHide</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#servers">Servers</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="#" class="btn btn-ghost">Sign In</a>
+                <a href="installer.apk" class="btn btn-primary" download>Download App</a>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg">
+            <div class="hero-gradient"></div>
+            <div class="hero-grid"></div>
+            <div class="hero-orbs">
+                <div class="orb orb-1"></div>
+                <div class="orb orb-2"></div>
+                <div class="orb orb-3"></div>
+            </div>
+        </div>
+        <div class="container hero-content">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                <span>Trusted by 10M+ Users Worldwide</span>
+            </div>
+            <h1 class="hero-title">
+                Your Privacy,<br>
+                <span class="gradient-text">Our Priority</span>
+            </h1>
+            <p class="hero-subtitle">
+                Experience lightning-fast, ultra-secure VPN protection across 100+ countries.
+                Browse anonymously with military-grade encryption.
+            </p>
+            <div class="hero-cta">
+                <a href="#pricing" class="btn btn-primary btn-lg">
+                    <span>Start Free Trial</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </a>
+                <a href="installer.apk" class="btn btn-glass btn-lg" download>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="margin-right: 8px;">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span>Download App</span>
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-value" data-count="100">100+</span>
+                    <span class="stat-label">Countries</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-value" data-count="3000">3000+</span>
+                    <span class="stat-label">Servers</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-value">10M+</span>
+                    <span class="stat-label">Happy Users</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="shield-container">
+                <div class="shield-glow"></div>
+                <div class="shield-ring ring-1"></div>
+                <div class="shield-ring ring-2"></div>
+                <div class="shield-ring ring-3"></div>
+                <div class="shield-icon">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2L4 5V11.09C4 16.14 7.41 20.85 12 22C16.59 20.85 20 16.14 20 11.09V5L12 2Z"
+                            fill="url(#hero-shield)" />
+                        <path d="M9 12L11 14L15 10" stroke="white" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <defs>
+                            <linearGradient id="hero-shield" x1="4" y1="2" x2="20" y2="22">
+                                <stop stop-color="#00d4ff" />
+                                <stop offset="1" stop-color="#7c3aed" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Features</span>
+                <h2 class="section-title">Why Choose <span class="gradient-text">CherryHide</span></h2>
+                <p class="section-subtitle">Industry-leading security features to keep you protected online</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card" data-aos="fade-up">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path
+                                d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"
+                                stroke="url(#feat1)" stroke-width="2" />
+                            <path d="M8 12L11 15L16 9" stroke="url(#feat1)" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                            <defs>
+                                <linearGradient id="feat1" x1="2" y1="2" x2="22" y2="22">
+                                    <stop stop-color="#00d4ff" />
+                                    <stop offset="1" stop-color="#7c3aed" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <h3>Military-Grade Encryption</h3>
+                    <p>AES-256 encryption keeps your data completely secure from hackers and surveillance.</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M12 2L4 5V11.09C4 16.14 7.41 20.85 12 22C16.59 20.85 20 16.14 20 11.09V5L12 2Z"
+                                stroke="url(#feat2)" stroke-width="2" />
+                            <path d="M12 8V12M12 16H12.01" stroke="url(#feat2)" stroke-width="2"
+                                stroke-linecap="round" />
+                            <defs>
+                                <linearGradient id="feat2" x1="4" y1="2" x2="20" y2="22">
+                                    <stop stop-color="#00d4ff" />
+                                    <stop offset="1" stop-color="#7c3aed" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <h3>Strict No-Logs Policy</h3>
+                    <p>We never track, collect, or share your browsing data. Your privacy is guaranteed.</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="url(#feat3)" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                            <defs>
+                                <linearGradient id="feat3" x1="3" y1="2" x2="21" y2="22">
+                                    <stop stop-color="#00d4ff" />
+                                    <stop offset="1" stop-color="#7c3aed" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <h3>Lightning Fast Speed</h3>
+                    <p>Optimized servers ensure blazing-fast connections for streaming and gaming.</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <rect x="3" y="11" width="18" height="11" rx="2" stroke="url(#feat4)" stroke-width="2" />
+                            <path d="M7 11V7C7 4.23858 9.23858 2 12 2C14.7614 2 17 4.23858 17 7V11" stroke="url(#feat4)"
+                                stroke-width="2" />
+                            <circle cx="12" cy="16" r="1" fill="url(#feat4)" />
+                            <defs>
+                                <linearGradient id="feat4" x1="3" y1="2" x2="21" y2="22">
+                                    <stop stop-color="#00d4ff" />
+                                    <stop offset="1" stop-color="#7c3aed" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <h3>Kill Switch</h3>
+                    <p>Automatic protection that cuts internet if VPN drops, preventing data leaks.</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path
+                                d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3"
+                                stroke="url(#feat5)" stroke-width="2" stroke-linecap="round" />
+                            <path d="M21 3L12 12M21 3V9M21 3H15" stroke="url(#feat5)" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                            <defs>
+                                <linearGradient id="feat5" x1="3" y1="3" x2="21" y2="21">
+                                    <stop stop-color="#00d4ff" />
+                                    <stop offset="1" stop-color="#7c3aed" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <h3>Global Access</h3>
+                    <p>Bypass geo-restrictions and access content from anywhere in the world.</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <rect x="5" y="2" width="14" height="20" rx="3" stroke="url(#feat6)" stroke-width="2" />
+                            <path d="M12 18H12.01" stroke="url(#feat6)" stroke-width="2" stroke-linecap="round" />
+                            <defs>
+                                <linearGradient id="feat6" x1="5" y1="2" x2="19" y2="22">
+                                    <stop stop-color="#00d4ff" />
+                                    <stop offset="1" stop-color="#7c3aed" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <h3>Multi-Device Support</h3>
+                    <p>Protect up to 10 devices simultaneously with a single subscription.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servers Section -->
+    <section class="servers" id="servers">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Global Network</span>
+                <h2 class="section-title">Servers <span class="gradient-text">Worldwide</span></h2>
+                <p class="section-subtitle">Connect to 3000+ high-speed servers across 100+ countries</p>
+            </div>
+            <div class="servers-content">
+                <div class="world-map">
+                    <svg viewBox="0 0 1000 500" class="map-svg">
+                        <!-- Simplified World Map -->
+                        <path class="map-path"
+                            d="M150,120 Q200,100 250,120 T350,110 T450,130 T550,120 T650,140 T750,130 T850,150"
+                            fill="none" stroke="rgba(0,212,255,0.2)" stroke-width="2" />
+                        <path class="map-path" d="M100,200 Q200,180 300,200 T450,190 T600,210 T750,200 T900,220"
+                            fill="none" stroke="rgba(0,212,255,0.2)" stroke-width="2" />
+                        <path class="map-path" d="M120,280 Q220,260 320,280 T470,270 T620,290 T770,280 T920,300"
+                            fill="none" stroke="rgba(0,212,255,0.2)" stroke-width="2" />
+                        <path class="map-path" d="M140,360 Q240,340 340,360 T490,350 T640,370 T790,360" fill="none"
+                            stroke="rgba(0,212,255,0.2)" stroke-width="2" />
+
+                        <!-- Server Location Dots -->
+                        <g class="server-dots">
+                            <!-- North America -->
+                            <circle cx="180" cy="180" r="6" class="server-dot" />
+                            <circle cx="220" cy="200" r="6" class="server-dot" />
+                            <circle cx="250" cy="220" r="6" class="server-dot" />
+                            <circle cx="280" cy="190" r="6" class="server-dot" />
+                            <!-- Europe -->
+                            <circle cx="480" cy="150" r="6" class="server-dot" />
+                            <circle cx="510" cy="160" r="6" class="server-dot" />
+                            <circle cx="530" cy="140" r="6" class="server-dot" />
+                            <circle cx="550" cy="170" r="6" class="server-dot" />
+                            <circle cx="500" cy="180" r="6" class="server-dot" />
+                            <!-- Asia -->
+                            <circle cx="700" cy="180" r="6" class="server-dot" />
+                            <circle cx="750" cy="200" r="6" class="server-dot" />
+                            <circle cx="780" cy="220" r="6" class="server-dot" />
+                            <circle cx="820" cy="190" r="6" class="server-dot" />
+                            <!-- South America -->
+                            <circle cx="300" cy="350" r="6" class="server-dot" />
+                            <circle cx="320" cy="320" r="6" class="server-dot" />
+                            <!-- Africa -->
+                            <circle cx="520" cy="280" r="6" class="server-dot" />
+                            <circle cx="550" cy="300" r="6" class="server-dot" />
+                            <!-- Australia -->
+                            <circle cx="850" cy="380" r="6" class="server-dot" />
+                            <circle cx="880" cy="360" r="6" class="server-dot" />
+                        </g>
+
+                        <!-- Connection Lines (animated) -->
+                        <g class="connection-lines">
+                            <line x1="220" y1="200" x2="510" y2="160" class="connection-line" />
+                            <line x1="510" y1="160" x2="750" y2="200" class="connection-line" />
+                            <line x1="220" y1="200" x2="320" y2="320" class="connection-line" />
+                            <line x1="510" y1="160" x2="520" y2="280" class="connection-line" />
+                            <line x1="750" y1="200" x2="850" y2="380" class="connection-line" />
+                        </g>
+                    </svg>
+                    <div class="map-overlay"></div>
+                </div>
+                <div class="server-stats">
+                    <div class="server-stat-card">
+                        <div class="stat-icon">🌎</div>
+                        <div class="stat-info">
+                            <span class="stat-number">35+</span>
+                            <span class="stat-text">Americas</span>
+                        </div>
+                    </div>
+                    <div class="server-stat-card">
+                        <div class="stat-icon">🌍</div>
+                        <div class="stat-info">
+                            <span class="stat-number">45+</span>
+                            <span class="stat-text">Europe</span>
+                        </div>
+                    </div>
+                    <div class="server-stat-card">
+                        <div class="stat-icon">🌏</div>
+                        <div class="stat-info">
+                            <span class="stat-number">25+</span>
+                            <span class="stat-text">Asia Pacific</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Pricing</span>
+                <h2 class="section-title">Simple, <span class="gradient-text">Transparent</span> Pricing</h2>
+                <p class="section-subtitle">Choose the plan that best fits your needs</p>
+            </div>
+            <div class="pricing-toggle">
+                <span class="toggle-label" id="monthlyLabel">Monthly</span>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="pricingToggle">
+                    <span class="toggle-slider"></span>
+                </label>
+                <span class="toggle-label" id="yearlyLabel">Yearly</span>
+                <span class="save-badge">Save 50%</span>
+            </div>
+            <div class="pricing-cards">
+                <div class="pricing-card" data-aos="fade-up">
+                    <div class="card-header">
+                        <h3>Basic</h3>
+                        <p>Perfect for personal use</p>
+                    </div>
+                    <div class="card-price">
+                        <span class="currency">₹</span>
+                        <span class="amount monthly-price">49</span>
+                        <span class="amount yearly-price" style="display: none;">25</span>
+                        <span class="period">/month</span>
+                    </div>
+                    <ul class="card-features">
+                        <li><svg viewBox="0 0 24 24">
+                                <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" fill="none" />
+                            </svg>3 Devices</li>
+                        <li><svg viewBox="0 0 24 24">
+                                <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" fill="none" />
+                            </svg>50+ Server Locations</li>
+                        <li><svg viewBox="0 0 24 24">
+                                <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" fill="none" />
+                            </svg>Unlimited Bandwidth</li>
+                        <li><svg viewBox="0 0 24 24">
+                                <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" fill="none" />
+                            </svg>24/7 Support</li>
+                    </ul>
+                    <a href="/billing?plan=basic" class="btn btn-glass btn-block">Get Started</a>
+                </div>
+                <div class="pricing-card popular" data-aos="fade-up" data-aos-delay="100">
+                    <div class="popular-badge">Most Popular</div>
+                    <div class="card-header">
+                        <h3>Premium</h3>
+                        <p>Best for families</p>
+                    </div>
+                    <div class="card-price">
+                        <span class="currency">₹</span>
+                        <span class="amount monthly-price">159</span>
+                        <span class="amount yearly-price" style="display: none;">79</span>
+                        <span class="period">/month</span>
+                    </div>
+                    <ul class="card-features">
+                        <li><svg viewBox="0 0 24 24">
+                                <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" fill="none" />
+                            </svg>6 Devices</li>
+                        <li><svg viewBox="0 0 24 24">
+                                <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" fill="none" />
+                            </svg>100+ Server Locations</li>
+                        <li><svg viewBox="0 0 24 24">
+                                <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" fill="none" />
+                            </svg>Unlimited Bandwidth</li>
+                        <li><svg viewBox="0 0 24 24">
+                                <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" fill="none" />
+                            </svg>Priority Support</li>
+                        <li><svg viewBox="0 0 24 24">
+                                <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" fill="none" />
+                            </svg>Streaming Optimized</li>
+                    </ul>
+                    <a href="/billing?plan=premium" class="btn btn-primary btn-block">Get Started</a>
+                </div>
+                <div class="pricing-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card-header">
+                        <h3>Business</h3>
+                        <p>For teams & enterprises</p>
+                    </div>
+                    <div class="card-price">
+                        <span class="currency">₹</span>
+                        <span class="amount monthly-price">399</span>
+                        <span class="amount yearly-price" style="display: none;">199</span>
+                        <span class="period">/month</span>
+                    </div>
+                    <ul class="card-features">
+                        <li><svg viewBox="0 0 24 24">
+                                <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" fill="none" />
+                            </svg>Unlimited Devices</li>
+                        <li><svg viewBox="0 0 24 24">
+                                <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" fill="none" />
+                            </svg>All Server Locations</li>
+                        <li><svg viewBox="0 0 24 24">
+                                <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" fill="none" />
+                            </svg>Dedicated IP</li>
+                        <li><svg viewBox="0 0 24 24">
+                                <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" fill="none" />
+                            </svg>Team Management</li>
+                        <li><svg viewBox="0 0 24 24">
+                                <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" fill="none" />
+                            </svg>API Access</li>
+                    </ul>
+                    <a href="/billing?plan=business" class="btn btn-glass btn-block">Get Started</a>
+                </div>
+            </div>
+            <p class="money-back">💰 30-Day Money-Back Guarantee · No questions asked</p>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Testimonials</span>
+                <h2 class="section-title">Loved by <span class="gradient-text">Millions</span></h2>
+                <p class="section-subtitle">See what our users have to say about CherryHide</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card" data-aos="fade-up">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"CherryHide is incredibly fast and easy to use. I can stream my favorite
+                        shows from anywhere without any buffering. Highly recommended!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar" style="background: linear-gradient(135deg, #00d4ff, #7c3aed);">JD
+                        </div>
+                        <div class="author-info">
+                            <span class="author-name">James Davis</span>
+                            <span class="author-title">Software Engineer</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"I've tried many VPNs, but CherryHide is by far the best. The connection
+                        is stable, and I love knowing my data is protected with military-grade encryption."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar" style="background: linear-gradient(135deg, #f472b6, #7c3aed);">SM
+                        </div>
+                        <div class="author-info">
+                            <span class="author-name">Sarah Miller</span>
+                            <span class="author-title">Digital Marketer</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"Perfect for remote work! I can securely access my company's network
+                        from anywhere. The kill switch feature gives me extra peace of mind."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar" style="background: linear-gradient(135deg, #34d399, #7c3aed);">MK
+                        </div>
+                        <div class="author-info">
+                            <span class="author-name">Michael Kim</span>
+                            <span class="author-title">Remote Worker</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">FAQ</span>
+                <h2 class="section-title">Frequently Asked <span class="gradient-text">Questions</span></h2>
+                <p class="section-subtitle">Got questions? We've got answers</p>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item" data-aos="fade-up">
+                    <button class="faq-question">
+                        <span>What is a VPN and why do I need one?</span>
+                        <svg viewBox="0 0 24 24" class="faq-icon">
+                            <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" fill="none" />
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>A VPN (Virtual Private Network) encrypts your internet connection and masks your IP address,
+                            protecting your online privacy and security. You need one to keep your browsing data
+                            private, access geo-restricted content, and stay safe on public Wi-Fi networks.</p>
+                    </div>
+                </div>
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="50">
+                    <button class="faq-question">
+                        <span>Will a VPN slow down my internet?</span>
+                        <svg viewBox="0 0 24 24" class="faq-icon">
+                            <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" fill="none" />
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>CherryHide is optimized for speed. While there may be a slight reduction due to encryption
+                            overhead, our high-performance servers ensure you won't notice any significant slowdown
+                            during streaming, gaming, or browsing.</p>
+                    </div>
+                </div>
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="100">
+                    <button class="faq-question">
+                        <span>Can I use CherryHide on multiple devices?</span>
+                        <svg viewBox="0 0 24 24" class="faq-icon">
+                            <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" fill="none" />
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes! Depending on your plan, you can protect 3 to unlimited devices simultaneously.
+                            CherryHide
+                            supports Windows, Mac, iOS, Android, Linux, and browser extensions.</p>
+                    </div>
+                </div>
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="150">
+                    <button class="faq-question">
+                        <span>Do you keep logs of my activity?</span>
+                        <svg viewBox="0 0 24 24" class="faq-icon">
+                            <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" fill="none" />
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Absolutely not. CherryHide operates under a strict no-logs policy. We never track, collect,
+                            or
+                            store your browsing activity, IP address, or connection timestamps. Your privacy is our top
+                            priority.</p>
+                    </div>
+                </div>
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="200">
+                    <button class="faq-question">
+                        <span>What payment methods do you accept?</span>
+                        <svg viewBox="0 0 24 24" class="faq-icon">
+                            <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" fill="none" />
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>We accept all major credit cards (Visa, MasterCard, American Express), PayPal, and
+                            cryptocurrency (Bitcoin, Ethereum) for anonymous payments. All payments are securely
+                            processed.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Secure Your Privacy?</h2>
+                <p>Join millions of users who trust CherryHide for their online protection.</p>
+                <a href="#pricing" class="btn btn-primary btn-lg">
+                    <span>Start Your Free Trial</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <div class="logo-icon">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M12 2L4 5V11.09C4 16.14 7.41 20.85 12 22C16.59 20.85 20 16.14 20 11.09V5L12 2Z"
+                                    fill="url(#footer-shield)" />
+                                <defs>
+                                    <linearGradient id="footer-shield" x1="4" y1="2" x2="20" y2="22">
+                                        <stop stop-color="#00d4ff" />
+                                        <stop offset="1" stop-color="#7c3aed" />
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                        <span>CherryHide</span>
+                    </a>
+                    <p>Protecting your digital life with military-grade encryption and blazing-fast servers worldwide.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z" />
+                            </svg></a>
+                        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" />
+                            </svg></a>
+                        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="currentColor"
+                                    stroke-width="2" />
+                                <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" fill="none" stroke="currentColor"
+                                    stroke-width="2" />
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="currentColor" stroke-width="2" />
+                            </svg></a>
+                        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2zM4 6a2 2 0 100-4 2 2 0 000 4z" />
+                            </svg></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#servers">Servers</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="installer.apk" download>Download</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 CherryHide. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
